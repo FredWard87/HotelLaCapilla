@@ -6,6 +6,8 @@ import Home from './components/Home/home';
 import { AnimationProvider } from './context/AnimationContext';
 import './App.css';
 import Boutique from './components/ReservaBoutique/ReservaHomeBoutique'
+import Dashboard from './components/dashboard/Dashboard'
+import Login from './components/dashboard/Login'
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/reservas" element={<ReservaHome />} />
             <Route path="/boutique" element={<Boutique />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            {/* <Route path="/dashboard/login" element={<Login />} /> */}
           </Routes>
         </div>
       </Router>
