@@ -6,6 +6,9 @@
 
 const App = require('../src/app');
 const mongoose = require('mongoose');
+// Model y datos para seed automático
+const Room = require('../src/models/Room');
+const seedRooms = require('../src/data/roomsSeed');
 const http = require('http');
 
 /**
@@ -39,6 +42,27 @@ const connectDatabase = async () => {
 
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
     console.log(`📊 Database: ${conn.connection.name}`);
+    // Force reseed en development: eliminar y recrear habitaciones en cada inicio
+    try {
+      if (process.env.NODE_ENV === 'development') {
+        console.log('🔄 Modo development: realizando reseed completo...');
+        await Room.deleteMany({});
+        const created = await Room.insertMany(seedRooms);
+        console.log(`✅ Reseed completado: ${created.length} habitaciones restauradas con campo 'lugar'.`);
+      } else {
+        // Production: solo seed si está vacío
+        const count = await Room.countDocuments();
+        if (count === 0) {
+          console.log('🌱 No se detectaron habitaciones. Sembrando datos iniciales...');
+          const created = await Room.insertMany(seedRooms);
+          console.log(`🌱 Se sembraron ${created.length} habitaciones en la base de datos.`);
+        } else {
+          console.log(`✅ Base de datos tiene ${count} habitaciones. Conectado y listo.`);
+        }
+      }
+    } catch (seedErr) {
+      console.error('❌ Error durante el seed:', seedErr.message || seedErr);
+    }
     
     // Event listeners para la conexión de MongoDB
     mongoose.connection.on('error', (err) => {

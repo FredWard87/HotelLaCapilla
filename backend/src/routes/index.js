@@ -23,11 +23,10 @@ router.get('/users', (req, res) => {
 });
 
 // Ruta de ejemplo para habitaciones
-router.get('/rooms', (req, res) => {
-  res.json([
-    { id: 1, number: '101', type: 'single', price: 100, available: true },
-    { id: 2, number: '102', type: 'double', price: 150, available: true }
-  ]);
-});
+// Montar rutas de habitaciones (Mongoose)
+router.use('/rooms', require('./rooms'));
+router.use('/bookings', require('./bookings'));
+router.use('/weddings', require('./weddings'));
+router.use('/visits', require('./weddings'));
 
 module.exports = router;
